@@ -30,11 +30,16 @@ unique filename across both formats. Front matter:
 ```yaml
 ---
 title: My Post
-description: A short description for search results and RSS readers.
+description: A short description for search results, link previews and RSS readers.
+illustration: photo.jpg  # optional file in src/content/blog/images/
 date: 2026-11-15
 categories: [tech] # any of: tech, life, music, collections
 ---
 ```
+
+Every build generates a 1200 × 630 PNG for each public page under `dist/og/`.
+Use `illustration` to show a local PNG, JPEG or WebP beside the post title.
+Omit it for a centred title. Check the result at `/og/blog/my-post.png`.
 
 Put images in `src/content/blog/images/` and reference them relatively
 (`![alt text](./images/photo.jpg)`); Astro converts them to WebP at build time.

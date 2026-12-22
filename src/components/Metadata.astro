@@ -1,6 +1,6 @@
 ---
 import { cv } from "../data/cv";
-import { author, pages, type Page } from "../lib/pages";
+import { author, pages, previewSlug, type Page } from "../lib/pages";
 
 interface Props {
   page: Page;
@@ -9,6 +9,7 @@ interface Props {
 const { page } = Astro.props;
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const url = absolute(page.path);
+const image = absolute(`/og/${previewSlug(page)}.png`);
 const job = cv.work[0];
 const person = {
   "@type": "Person",
@@ -42,6 +43,7 @@ if (page.path === pages.cv.path) {
     "@type": "BlogPosting",
     ...entry,
     headline: page.heading,
+    image,
     datePublished: page.published.toISOString(),
     author: { "@id": person["@id"] },
     mainEntityOfPage: url,
@@ -53,4 +55,27 @@ const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph 
 <meta name="description" content={page.description} />
 <meta name="author" content={author} />
 <link rel="canonical" href={url} />
+<meta property="og:site_name" content={pages.home.heading} />
+<meta property="og:type" content={page.published ? "article" : "website"} />
+<meta property="og:url" content={url} />
+<meta property="og:title" content={page.title} />
+<meta property="og:description" content={page.description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={page.title} />
+{
+  page.published && (
+    <>
+      <meta property="article:published_time" content={page.published.toISOString()} />
+      <meta property="article:author" content={person.url} />
+    </>
+  )
+}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={page.title} />
+<meta name="twitter:description" content={page.description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={page.title} />
 <script is:inline type="application/ld+json" set:html={json.replaceAll("<", "\\u003c")} />

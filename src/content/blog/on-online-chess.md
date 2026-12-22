@@ -1,6 +1,7 @@
 ---
 title: "On Online Chess"
 description: "What happens to the game of chess when the person across the board becomes a username and the number next to yours starts to matter too much?"
+illustration: chess-board.jpg
 date: 2023-10-31
 categories: [life]
 ---

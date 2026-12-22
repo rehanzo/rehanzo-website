@@ -19,6 +19,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@expo-google-fonts/comic-neue": "^0.4.1",
+    "@types/node": "^24.19.5",
+    "sharp": "^0.35.5",
     "typescript": "^6.0.3",
     "wrangler": "^4.162.0"
   }

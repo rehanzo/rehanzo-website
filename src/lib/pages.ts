@@ -10,6 +10,7 @@ export interface Page extends Headings {
   path: string;
   description: string;
   published?: Date;
+  illustration?: string;
 }
 
 // Error pages have a title and heading, but no public URL to index.
@@ -66,7 +67,12 @@ export function postPage(post: Post): Page {
     title: `${post.data.title} — rehanzo`,
     description: post.data.description,
     published: post.data.date,
+    illustration: post.data.illustration,
   };
+}
+
+export function previewSlug(page: Page) {
+  return page.path.slice(1) || "home";
 }
 
 export async function getPages(): Promise<Page[]> {

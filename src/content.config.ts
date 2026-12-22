@@ -12,6 +12,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string().trim().min(1),
     date: z.coerce.date(),
+    illustration: z.string().regex(/^[^/\\]+\.(png|jpe?g|webp)$/i).optional(),
     categories: z.array(z.enum(["tech", "life", "music", "collections"])),
   }),
 });
