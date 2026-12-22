@@ -1,11 +1,11 @@
 ---
 title: "On Online Chess"
 description: "What happens to the game of chess when the person across the board becomes a username and the number next to yours starts to matter too much?"
-illustration: chess-board.jpg
+illustration: chess-board.png
 date: 2023-10-31
 categories: [life]
 ---
-![Drawing of chess board](./images/chess-board.jpg)  
+![Drawing of chess board](./images/chess-board.png)\
 Chess is an old game, with the modern ruleset and layout emerging in the 15th century. Up until recently, chess was mostly played with a physical board, and two players sitting across from each other. Now, the majority of players play online, many never even playing in-person games at all. It may seem online chess is a niche activity, but its much more prominent than one would think. This is admittedly anecdotal, but in any one of my university classes, you would typically see one or two people ignoring the lecture, and instead redirect that energy and focus into a heated game of online chess. Back then, I didn't really understand it. What's so fun about moving pieces on a chess board, when you can pick from the vast array of wildly stimulating games and other forms of entertainment that modern technology has granted us? (what a funny thought, as if chess is more boring and monotonous than something like chopping trees in RuneScape all day to get your woodcutting level up for the sole purpose of seeing the number get bigger). Unfortunately, I now understand.
 
 ---
@@ -20,7 +20,7 @@ In theory, the game should translate very well to the online medium, perfectly e
 
 ---
 
-![Drawing of a knight](./images/knight.jpg)  
+![Drawing of a knight](./images/knight.png)\
 I believe there are many things that we boil down and refine in life, assuming that very little is lost. With something like chess, it is easy to see why we treat it as such. However, there is much lost and modified in this translation. Let's address the former first.
 
 
@@ -31,7 +31,7 @@ This is mainly caused by the lack of communication. I'm not just talking about a
 
 ---
 
-![Drawing of a king](./images/king.jpg)  
+![Drawing of a king](./images/king.png)\
 Again, the result of this becomes an emphasized focus on the game itself, with the other person being less of an actual person and more of a "move generator". This has a few interesting effects. For one, this results in any single chess game holding very little significance. In real life, if I mess up bad and accidentally lose my queen, I wouldn't immediately resign. Even if I wanted to, the person on the other end would complain, maybe talk shit, and I'd be forced to finish the game and fight it all the way through. Online, however, is a different story. I don't know the person and cannot see them. There isn't anything they can do to stop me from resigning, and I have no reputation to uphold with them - they will likely never play me again. With a blundered queen in an online game, it may be very tempting to simply do away with the game and start fresh, far, far away from the repercussions of this embarrassing mistake. 
 
 ---
@@ -40,7 +40,7 @@ The reduced level of dimensionality lends itself well to computational models th
 
 ---
 
-![Drawing of a rook](./images/rook.jpg)  
+![Drawing of a rook](./images/rook.png)\
 Moving onto an aspect that applies specifically for online chess - the ELO rating system. This system is able to, over the span of the many games one plays, to assign over a very specific numerical rating, based on one's skills. The system allows precise matchups between very similarly skilled opponents. This means that when playing online chess, the skill difference between you and your opponent ends up being quite small. Now, if you think about real life chess for an average person, facing opponents at precisely the same skill level as you is very unlikely. In real life, you are bound to face people better or worse than you by varying degrees. I believe this results in a whole different type of development. If I am a beginner, I could be making wild mistakes all the time that would never be punished by other beginners, but might be very consistently punished by more advanced players. Therefore, by not facing these advanced players, I may never fix that hole in my playing because nobody I face ever exploits it, and I therefore am never made aware of it. This goes the same the other way, where new players are not as constrained in terms of the possible moves they can play, as they are untrained, and therefore could potentially show more advanced players a different way of doing things. Unfortunately, this cross-pollination between skill levels does not occur through the ELO system, and these aspects of player development are lost.
 
 ---
