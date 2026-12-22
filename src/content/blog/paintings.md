@@ -1,5 +1,6 @@
 ---
 title: "Paintings"
+description: "A gallery featuring Ivan Kramskoi’s Christ in the Desert and the return of Surgeon Brydon on horseback."
 date: 2024-02-19
 categories: [collections]
 ---

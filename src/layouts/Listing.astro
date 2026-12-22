@@ -2,18 +2,18 @@
 // A centred title with a column of links under it: the homepage, the blog
 // index, the category pages and the 404 page all use this.
 import Base from "./Base.astro";
+import type { LayoutPage } from "../lib/pages";
 
 interface Props {
-  title: string;
-  description?: string;
+  page: LayoutPage;
 }
 
-const { title, description } = Astro.props;
+const { page } = Astro.props;
 ---
 
-<Base title={title} description={description}>
+<Base page={page}>
   <main>
-    <h1>{title}</h1>
+    <h1>{page.heading}</h1>
     <nav><slot /></nav>
   </main>
 </Base>

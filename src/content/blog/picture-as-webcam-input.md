@@ -1,5 +1,6 @@
 ---
 title: "Using a Picture as Webcam Input"
+description: "How to turn a still picture into a virtual webcam on Linux with v4l2loopback and FFmpeg when a website won’t let you upload a file."
 date: 2023-12-03
 categories: [tech]
 ---

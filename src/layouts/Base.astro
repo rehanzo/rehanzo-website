@@ -2,13 +2,14 @@
 // The shared page skeleton: <html>, <head>, and global CSS. Every page wraps
 // its content in <Base>, and that content is inserted where <slot /> is.
 import "../styles/global.css";
+import Metadata from "../components/Metadata.astro";
+import type { LayoutPage } from "../lib/pages";
 
 interface Props {
-  title: string;
-  description?: string;
+  page: LayoutPage;
 }
 
-const { title, description } = Astro.props;
+const { page } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,8 +19,8 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <title>{page.title}</title>
+    {"noindex" in page ? <meta name="robots" content="noindex" /> : <Metadata page={page} />}
     <link rel="alternate" type="application/rss+xml" title="rehanzo" href="/blog/feed.xml" />
   </head>
   <body>

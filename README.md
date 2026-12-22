@@ -15,6 +15,9 @@ npm run preview    # serve the built dist/ locally
 
 - `src/pages/` — every file here becomes a page; the path is the URL
   (`src/pages/index.astro` → `/`, `src/pages/cv.astro` → `/cv`).
+- `src/lib/pages.ts` — public page titles, descriptions and canonical paths.
+  Add new static pages here to include them in the sitemap. Blog posts are
+  included automatically.
 - `public/` — copied to the site as-is (favicons, images, fonts).
 - `astro.config.mjs` — site-wide Astro configuration.
 
@@ -27,6 +30,7 @@ unique filename across both formats. Front matter:
 ```yaml
 ---
 title: My Post
+description: A short description for search results and RSS readers.
 date: 2026-11-15
 categories: [tech] # any of: tech, life, music, collections
 ---

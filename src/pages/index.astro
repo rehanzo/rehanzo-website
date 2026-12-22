@@ -1,9 +1,10 @@
 ---
 import Listing from "../layouts/Listing.astro";
+import { pages } from "../lib/pages";
 ---
 
-<Listing title="rehanzo">
+<Listing page={pages.home}>
   <a href="/blog">blog</a>
   <a href="/cv">cv</a>
-  <a href="https://github.com/rehanzo">github</a>
+  <a href="https://github.com/rehanzo" rel="me">github</a>
 </Listing>

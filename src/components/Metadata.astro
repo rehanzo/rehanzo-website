@@ -1,0 +1,56 @@
+---
+import { cv } from "../data/cv";
+import { author, pages, type Page } from "../lib/pages";
+
+interface Props {
+  page: Page;
+}
+
+const { page } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const url = absolute(page.path);
+const job = cv.work[0];
+const person = {
+  "@type": "Person",
+  "@id": absolute("/#person"),
+  name: cv.name,
+  alternateName: [author, pages.home.heading],
+  url: absolute(pages.cv.path),
+  jobTitle: job.title,
+  worksFor: { "@type": "Organization", name: job.company, url: job.link },
+  alumniOf: cv.education.map(({ school }) => ({ "@type": "CollegeOrUniversity", name: school })),
+  sameAs: [...cv.social.map(({ url }) => url), "https://pypi.org/user/rehanzo/"],
+};
+const website = {
+  "@type": "WebSite",
+  "@id": absolute("/#website"),
+  url: absolute("/"),
+  name: pages.home.heading,
+  author: { "@id": person["@id"] },
+};
+const entry = {
+  url,
+  name: page.title,
+  description: page.description,
+  isPartOf: { "@id": website["@id"] },
+};
+const graph: Record<string, unknown>[] = [person, website];
+if (page.path === pages.cv.path) {
+  graph.push({ "@type": "ProfilePage", ...entry, mainEntity: { "@id": person["@id"] } });
+} else if (page.published) {
+  graph.push({
+    "@type": "BlogPosting",
+    ...entry,
+    headline: page.heading,
+    datePublished: page.published.toISOString(),
+    author: { "@id": person["@id"] },
+    mainEntityOfPage: url,
+  });
+}
+const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+---
+
+<meta name="description" content={page.description} />
+<meta name="author" content={author} />
+<link rel="canonical" href={url} />
+<script is:inline type="application/ld+json" set:html={json.replaceAll("<", "\\u003c")} />

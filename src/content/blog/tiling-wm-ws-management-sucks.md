@@ -1,5 +1,6 @@
 ---
 title: "Tiling WM Workspace Management Sucks"
+description: "Why numbered workspaces got in my way and how I use hyprnome to move between workspaces by position in Hyprland."
 date: 2024-01-19
 categories: [tech]
 ---

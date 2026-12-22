@@ -1,5 +1,6 @@
 ---
 title: "Pieces of a Man - The Genius of Gil-Scott Heron"
+description: "A close reading of Gil Scott-Heron’s Pieces of a Man and the way a child describes watching his father fall apart after losing his job."
 date: 2023-08-28
 categories: [life, music]
 ---

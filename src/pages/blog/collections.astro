@@ -1,8 +1,9 @@
 ---
 import Listing from "../../layouts/Listing.astro";
 import PostList from "../../components/PostList.astro";
+import { pages } from "../../lib/pages";
 ---
 
-<Listing title="collections">
+<Listing page={pages.collections}>
   <PostList category="collections" />
 </Listing>

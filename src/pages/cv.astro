@@ -2,10 +2,11 @@
 import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
 import RuledHeading from "../components/RuledHeading.astro";
+import { pages } from "../lib/pages";
 import { cv } from "../data/cv";
 ---
 
-<Base title={`${cv.name} — CV`} description={cv.summary}>
+<Base page={pages.cv}>
   <main>
     <header>
       <div class="masthead">
@@ -18,7 +19,7 @@ import { cv } from "../data/cv";
       <p class="location"><a href={cv.locationLink}>{cv.location}</a></p>
       <ul class="contact">
         <li><a href={`mailto:${cv.email}`}>{cv.email}</a></li>
-        {cv.social.map((s) => <li><a href={s.url}>{s.name}</a></li>)}
+        {cv.social.map((s) => <li><a href={s.url} rel="me">{s.name}</a></li>)}
       </ul>
     </header>
 

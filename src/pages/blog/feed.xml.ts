@@ -35,6 +35,7 @@ export async function GET() {
     items: await Promise.all(
       posts.map(async (post) => ({
         title: post.data.title,
+        description: post.data.description,
         pubDate: post.data.date,
         link: `/blog/${post.id}`,
         content: await renderHtml(container, post),

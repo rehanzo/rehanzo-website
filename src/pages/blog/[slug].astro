@@ -4,6 +4,7 @@
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { getPosts, type Post } from "../../lib/blog";
+import { author, pages, postPage } from "../../lib/pages";
 import "../../styles/prism.css";
 
 export async function getStaticPaths() {
@@ -20,10 +21,21 @@ const { Content } = await render(post);
 const isCollection = post.data.categories.includes("collections");
 ---
 
-<Base title={post.data.title}>
+<Base page={postPage(post)}>
   <article class:list={["post", { collection: isCollection }]}>
     <h1>{post.data.title}</h1>
     <Content />
+    <footer>
+      <p>
+        Written by <a href={pages.cv.path} rel="author">{author}</a> (rehanzo)
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>
+          {post.data.date.toLocaleDateString("en-CA", { dateStyle: "long", timeZone: "UTC" })}
+        </time>
+      </p>
+      <nav>
+        <a href={pages.blog.path}>more writing</a> · <a href="/">home</a>
+      </nav>
+    </footer>
   </article>
 </Base>
 
@@ -41,6 +53,35 @@ const isCollection = post.data.categories.includes("collections");
     line-height: 1.75;
     /* Contain floated images, so they can't hang out past the end. */
     display: flow-root;
+  }
+
+  footer {
+    clear: both;
+    padding-top: 2rem;
+    color: var(--muted);
+    font-size: 0.9em;
+    text-align: center;
+  }
+
+  .post footer p {
+    border-top: 1px solid var(--muted);
+    padding-top: 1em;
+    margin: 0 0 0.25em;
+  }
+
+  footer time {
+    display: block;
+  }
+
+  @media (min-width: 540px) {
+    footer time {
+      display: inline;
+      white-space: nowrap;
+    }
+
+    footer time::before {
+      content: " · ";
+    }
   }
 
   h1 {
