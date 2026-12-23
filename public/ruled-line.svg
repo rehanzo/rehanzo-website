@@ -1,0 +1,10 @@
+<!-- Quickshell PanelHeader. Fixed ends are 21 and 22 units wide. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="143" height="20" viewBox="0 -10 143 20"
+     fill="none" stroke="#2e1f10" stroke-width=".85" stroke-linecap="round">
+  <path d="M21 -2 H17.4 C12.4 -2 9.4 0 7.4 3.5 C5.4 7 .9 7.5 .4 4 C0 1 3.9 0 4.4 2"/>
+  <circle cx="10.4" cy="-5.5" r="1" stroke="none" fill="#b5361f"/>
+  <path d="M21 -2 C39 -2 57 1 73 1 C85 1 101 -2 121 -2"/>
+  <path d="M121 -2 C127 -2 132 -1.8 137 0"/>
+  <path fill="#c0903e" stroke="#6b3a10" stroke-width=".7"
+        d="M137 -6 Q138.2 -1.2 141.6 0 Q138.2 1.2 137 6.6 Q135.8 1.2 132.4 0 Q135.8 -1.2 137 -6 Z"/>
+</svg>

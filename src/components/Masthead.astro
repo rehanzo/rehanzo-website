@@ -1,0 +1,48 @@
+<div class="masthead">
+  <img src="/cv-flourish.svg" width="90" height="28" alt="" />
+  <slot />
+  <img class="mirrored" src="/cv-flourish.svg" width="90" height="28" alt="" />
+</div>
+
+<style>
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--cv-rust);
+    font-family: "Styrene B", Inter, system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  img {
+    flex: 0 0 auto;
+  }
+
+  .mirrored {
+    transform: scaleX(-1);
+  }
+
+  @media (max-width: 600px) {
+    .masthead {
+      gap: 0.5rem;
+      letter-spacing: 0.07em;
+    }
+
+    img {
+      width: 54px;
+      height: auto;
+    }
+
+    .masthead:has(time) {
+      font-size: 0.67rem;
+      gap: clamp(4px, 2vw, 10px);
+    }
+
+    .masthead:has(time) img {
+      width: clamp(32px, 14vw, 54px);
+    }
+  }
+</style>

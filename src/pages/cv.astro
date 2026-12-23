@@ -1,19 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
+import Masthead from "../components/Masthead.astro";
 import RuledHeading from "../components/RuledHeading.astro";
 import { pages } from "../lib/pages";
 import { cv } from "../data/cv";
+import "../styles/frame.css";
 ---
 
 <Base page={pages.cv}>
-  <main>
+  <main class="frame">
     <header>
-      <div class="masthead">
-        <img src="/cv-flourish.svg" width="90" height="28" alt="" />
-        <span>Curriculum vitae</span>
-        <img class="mirrored" src="/cv-flourish.svg" width="90" height="28" alt="" />
-      </div>
+      <Masthead><span>Curriculum vitae</span></Masthead>
       <h1>{cv.name}</h1>
       <p class="about">{cv.about}</p>
       <p class="location"><a href={cv.locationLink}>{cv.location}</a></p>
@@ -95,53 +93,12 @@ import { cv } from "../data/cv";
 </Base>
 
 <style>
-  :global(body) {
-    /* Quickshell's Ochre secondary shade frames the lighter parchment. */
-    background: #bfa476;
-  }
-
   main {
-    /* Quickshell's Ochre palette and RuledFrame: ink, lapis, then sap green. */
-    --cv-rule: #bfa476;
-    --cv-rust: #6b3a10;
-    --cv-lapis: #2c4c9c;
-    --cv-green: #3f6a2a;
-    --cv-gilt: #c0903e;
-    --cv-rubric: #b5361f;
     font-family: "Styrene B", Inter, system-ui, sans-serif;
-    position: relative;
-    isolation: isolate;
-    width: calc(100% - 3rem);
-    max-width: 56rem;
-    margin: 2rem auto;
-    padding: 2.5rem 3.5rem 3.5rem;
-    background: var(--bg);
-    border: 1px solid var(--fg);
-    border-radius: 12px;
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
     line-height: 1.65;
-  }
-
-  main::before,
-  main::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    border: 1px solid;
-  }
-
-  main::before {
-    inset: 4px;
-    border-color: var(--cv-lapis);
-    border-radius: 8px;
-  }
-
-  main::after {
-    inset: 8px;
-    border-color: var(--cv-green);
-    border-radius: 4px;
   }
 
   a {
@@ -199,25 +156,6 @@ import { cv } from "../data/cv";
     align-items: center;
     text-align: center;
     gap: 0.75rem;
-  }
-
-  .masthead {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    color: var(--cv-rust);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .masthead img {
-    flex: 0 0 auto;
-  }
-
-  .mirrored {
-    transform: scaleX(-1);
   }
 
   section {
@@ -350,20 +288,7 @@ import { cv } from "../data/cv";
 
   @media (max-width: 600px) {
     main {
-      width: calc(100% - 1rem);
-      margin: 0.5rem auto;
-      padding: 1.5rem 1.375rem 2rem;
       gap: 2rem;
-    }
-
-    .masthead {
-      gap: 0.5rem;
-      letter-spacing: 0.07em;
-    }
-
-    .masthead img {
-      width: 54px;
-      height: auto;
     }
 
     .contact {
@@ -376,24 +301,9 @@ import { cv } from "../data/cv";
   }
 
   @media print {
-    :global(body) {
-      background: white;
-    }
-
     main {
-      width: 100%;
-      max-width: none;
-      margin: 0;
-      padding: 0;
-      background: transparent;
-      border: none;
       gap: 1.5rem;
       line-height: 1.45;
-    }
-
-    main::before,
-    main::after {
-      display: none;
     }
 
     .print-only {

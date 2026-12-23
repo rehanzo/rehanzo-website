@@ -1,0 +1,101 @@
+/* Quickshell's Ochre frame around a sheet of lighter parchment. */
+body:has(> .frame) {
+  background: #bfa476;
+}
+
+.frame {
+  --cv-rule: #bfa476;
+  --cv-rust: #6b3a10;
+  --cv-lapis: #2c4c9c;
+  position: relative;
+  isolation: isolate;
+  width: calc(100% - 3rem);
+  max-width: 56rem;
+  margin: 2rem auto;
+  padding: 2.5rem 3.5rem 3.5rem;
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  border-radius: 12px;
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid;
+}
+
+.frame::before {
+  inset: 4px;
+  border-color: var(--cv-lapis);
+  border-radius: 8px;
+}
+
+.frame::after {
+  inset: 8px;
+  border-color: var(--accent);
+  border-radius: 4px;
+}
+
+/* Stretch only the line between the curl and star, keeping both ends intact. */
+.frame .rule,
+.frame hr::before,
+.frame hr::after {
+  flex: 1 1 0;
+  min-width: 43px;
+  height: 20px;
+  border: solid transparent;
+  border-width: 0 22px 0 21px;
+  border-image: url("/ruled-line.svg") 0 22 0 21 fill stretch;
+}
+
+.frame .rule:last-child,
+.frame hr::after {
+  transform: scaleX(-1);
+}
+
+.frame hr {
+  display: flex;
+  gap: 0.5rem;
+  border: none;
+  width: min(62%, 23rem);
+  margin: 1.65rem auto;
+}
+
+.frame hr::before,
+.frame hr::after {
+  content: "";
+}
+
+@media (max-width: 600px) {
+  .frame {
+    width: calc(100% - 1rem);
+    margin: 0.5rem auto;
+    padding: 1.5rem var(--frame-gutter, 1.375rem) 2rem;
+  }
+
+  .frame hr {
+    width: 80%;
+  }
+}
+
+@media print {
+  body:has(> .frame) {
+    background: white;
+  }
+
+  .frame {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+
+  .frame::before,
+  .frame::after {
+    display: none;
+  }
+}
