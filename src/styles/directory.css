@@ -1,0 +1,61 @@
+/* Centre short pages in the viewport and let them scroll on short screens. */
+
+body:has(> .directory) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: 100svh;
+}
+
+.directory {
+  padding-block: 3.15rem 2.85rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.directory header {
+  display: grid;
+  gap: 0.93rem;
+}
+
+.directory h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+
+.directory nav {
+  font-size: 1.45rem;
+}
+
+.directory a {
+  text-decoration: none;
+  text-underline-offset: 0.22em;
+}
+
+.directory nav > a {
+  display: block;
+  padding: 0.3rem 0.5rem;
+}
+
+.directory a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.directory a:focus-visible {
+  outline: 2px solid var(--cv-lapis);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (max-width: 700px) {
+  .directory {
+    padding-block: 2.4rem 2.15rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .directory nav {
+    font-size: 1.35rem;
+  }
+}
