@@ -9,10 +9,57 @@ interface Props {
 const posts = await getPosts(Astro.props.category);
 ---
 
-{
-  posts.map((post) => (
-    <a href={`/blog/${post.id}`}>
-      {post.data.title} · {formatDate(post.data.date)}
-    </a>
-  ))
-}
+<ul>
+  {
+    posts.map((post) => (
+      <li>
+        <a href={`/blog/${post.id}`}>
+          <span>{post.data.title}</span>
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>
+            {formatDate(post.data.date)}
+          </time>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    list-style: none;
+    text-align: left;
+    font-size: 1.21rem;
+  }
+
+  li + li {
+    border-top: 1px dotted var(--cv-rule);
+  }
+
+  a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.73rem 0;
+    line-height: 1.4;
+  }
+
+  time {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 575px) {
+    a {
+      flex-direction: column;
+      gap: 0.24rem;
+      font-size: 1.12rem;
+    }
+
+    time {
+      font-size: 0.9rem;
+    }
+  }
+</style>

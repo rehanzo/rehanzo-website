@@ -12,7 +12,12 @@ export async function getPosts(category?: Category): Promise<Post[]> {
   return posts.toSorted((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-/** d/m/yy, matching the old Jekyll blog. */
+/** Keep publication dates in UTC, matching the post masthead. */
 export function formatDate(date: Date): string {
-  return `${date.getUTCDate()}/${date.getUTCMonth() + 1}/${String(date.getUTCFullYear()).slice(2)}`;
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }

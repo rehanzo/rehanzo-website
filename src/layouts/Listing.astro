@@ -1,44 +1,73 @@
 ---
-// A centred title and links for the blog index, categories and 404 page.
+// A compact menu for the blog, with extra width for lists of post titles.
 import Base from "./Base.astro";
-import type { LayoutPage } from "../lib/pages";
+import Masthead from "../components/Masthead.astro";
+import { pages, type LayoutPage } from "../lib/pages";
+import "../styles/frame.css";
+import "../styles/directory.css";
 
 interface Props {
   page: LayoutPage;
 }
 
 const { page } = Astro.props;
+const category = "path" in page && page.path.startsWith(`${pages.blog.path}/`);
 ---
 
 <Base page={page}>
-  <main>
-    <h1>{page.heading}</h1>
+  <main class:list={["frame", "directory", { category }]}>
+    <header>
+      <Masthead>
+        <span>
+          <a href={pages.home.path}>{pages.home.heading}</a>
+          {category && <> / <a href={pages.blog.path}>{pages.blog.heading}</a></>}
+        </span>
+      </Masthead>
+      <h1>{page.heading}</h1>
+    </header>
+    <hr aria-hidden="true" />
     <nav><slot /></nav>
   </main>
 </Base>
 
 <style>
   main {
-    text-align: center;
-    padding: 5rem 1rem;
-    font-size: 1.06rem;
+    max-width: 32rem;
+  }
+
+  .category {
+    max-width: 44rem;
+  }
+
+  header a {
+    color: inherit;
   }
 
   h1 {
-    font-size: 2em;
+    font-size: clamp(2.5rem, 6vw, 3.2rem);
   }
 
-  /*
-   * The links are written by whichever page uses this layout, so they fall
-   * outside this file's scoped styles. :global() lets these rules reach them.
-   */
-  nav :global(a),
-  nav :global(p) {
-    display: block;
-    margin: 1em 0;
+  hr {
+    width: min(72%, 18rem);
+    margin: 1.32rem auto 1.09rem;
   }
 
-  nav :global(a) {
-    text-decoration: none;
+  main:not(.category) nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.24rem;
+  }
+
+  @media (max-width: 700px) {
+    main {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .category {
+      padding-inline: 1.68rem;
+    }
   }
 </style>
